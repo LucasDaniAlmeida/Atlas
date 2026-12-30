@@ -1,14 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+using System;
 
-namespace Atlas.Core.Models
+namespace Atlas.Core.Models;
+
+public class CommandResult
 {
-    public class CommandResult
-    {
-        public bool Success { get; init; }
-        public string Message { get; init; } = string.Empty;
-        public Exception? Exception { get; init; }
-
-    }
+    public bool Success { get; init; }
+    public string Message { get; init; } = string.Empty;
+    public object? Data { get; init; }
+    public Exception? Exception { get; init; }
 }
