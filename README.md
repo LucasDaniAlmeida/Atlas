@@ -198,7 +198,7 @@ Cobertura atual:
 - `Registry/CommandRegistryTests`: registro, busca case-insensitive e erros.
 - `SendKeysEscaperTests`: escape dos caracteres especiais do SendKeys.
 - `CommandRiskClassifierTests`: risco por comando, validação de teclas, atalhos, coordenadas, aplicativos e operações com arquivos.
-- `FileCommandsTests`: listagem, pesquisa, criação de pastas e validação de arquivos.
+- `FileCommandsTests`: listagem, pesquisa, criação de pastas e validação de arquivos.\n- `RunScriptTests`: restrições de diretório e extensão para execução de scripts.
 - `FileCommandsTests`: listagem, pesquisa, criação de pastas e validação de arquivos.
 - `CommandAuthorizationServiceTests`: confirmação conforme o risco e o limite configurado.
 - `AuthorizingCommandExecutorTests`: bloqueio de comandos negados e fluxo completo registro + autorização + plano.
@@ -224,7 +224,7 @@ Os comandos são registrados em `AtlasAIService`:
 | `list_files` | `ListFiles` | `directory: string` | Baixo | Lista arquivos e pastas de um diretório, limitado a 100 itens. |
 | `search_files` | `SearchFiles` | `directory: string`, `search_term: string`, `recursive?: bool` | Baixo | Pesquisa nomes de arquivos; busca recursiva opcional, limitada a 10 níveis. |
 | `open_file` | `OpenFile` | `path: string` | Baixo | Abre arquivos comuns no aplicativo padrão; bloqueia executáveis, scripts e atalhos. |
-| `create_folder` | `CreateFolder` | `path: string` | Médio | Cria uma pasta e os diretórios intermediários necessários. |
+| `create_folder` | `CreateFolder` | `path: string` | Médio | Cria uma pasta e os diretórios intermediários necessários. |\n| `run_script` | `RunScript` | `path: string`, `arguments?: string[]`, `timeout_seconds?: int` | Médio | Executa scripts Python (.py) ou AutoHotkey (.ahk) em diretórios autorizados; captura saída/erros e limita a execução a 300 segundos. |
 
 ### Formato de parâmetros
 
@@ -399,7 +399,7 @@ Toda execução passa por `AuthorizingCommandExecutor` antes de chegar ao comand
 - **Parâmetros inválidos são recusados** sem executar nada (ausentes, de tipo errado, coordenadas fora da tela).
 - **Teclas e atalhos só aceitam um vocabulário conhecido** (teclas nomeadas, F1–F24, letras e dígitos). Sequências cruas do `SendKeys`, como `%{F4}`, são recusadas em `press_key` e `hotkey`. `write_text` escapa os caracteres especiais e digita sempre texto literal.
 - **Aplicativos:** só nomes simples da lista de confiáveis (`AuthorizationOptions.TrustedApplications`, padrão: `notepad`, `calc`, `mspaint`, `explorer`) abrem sem confirmação. Caminhos, URLs e qualquer outro executável pedem confirmação.
-- **Atalhos destrutivos** (`ALT+F4`, `CTRL+W`, `CTRL+Q`, `SHIFT+DELETE`, `CTRL+SHIFT+ESC` etc.) têm risco alto e pedem confirmação.\n- **Abertura de arquivos:** `open_file` é risco baixo para documentos e arquivos comuns, mas bloqueia extensões que iniciam programas, scripts ou atalhos (como `.exe`, `.bat`, `.cmd`, `.ps1`, `.vbs`, `.js`, `.msi`, `.scr`, `.lnk` e `.url`). A execução de aplicativos deve passar por `open_application`, com a classificação de risco correspondente.
+- **Atalhos destrutivos** (`ALT+F4`, `CTRL+W`, `CTRL+Q`, `SHIFT+DELETE`, `CTRL+SHIFT+ESC` etc.) têm risco alto e pedem confirmação.\n- **Abertura de arquivos:** `open_file` é risco baixo para documentos e arquivos comuns, mas bloqueia extensões que iniciam programas, scripts ou atalhos (como `.exe`, `.bat`, `.cmd`, `.ps1`, `.vbs`, `.js`, `.msi`, `.scr`, `.lnk` e `.url`). A execução de aplicativos deve passar por `open_application`, com a classificação de risco correspondente.\n- **Execução de scripts:** `run_script` aceita somente `.py` e `.ahk` existentes dentro de `AuthorizationOptions.AllowedScriptDirectories`. O padrão é `%LOCALAPPDATA%\\AtlasOS\\Scripts`. Python e AutoHotkey são iniciados sem shell, com argumentos separados, captura de saída/erros e timeout padrão de 30 segundos (máximo 300). Configure `PythonExecutable` e `AutoHotkeyExecutable` se os interpretadores não estiverem no PATH. A execução é classificada como risco médio.
 - **Comandos sem política definida** têm risco alto. Um comando novo pede confirmação até ser classificado em `CommandRiskClassifier`.
 - **Falha fechada:** se a autorização lançar exceção, o comando não é executado.
 - **O texto exibido na confirmação é sanitizado** (sem quebras de linha, caracteres de controle ou de inversão de texto, e truncado), para que a IA não forje o prompt.
