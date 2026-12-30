@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows.Forms;
@@ -28,7 +28,9 @@ public class WriteText : ICommand
 
         try
         {
-            SendKeys.SendWait(text);
+            // Escapa os caracteres especiais do SendKeys: o texto é digitado literalmente
+            // e não pode simular atalhos como ALT+F4 ("%{F4}").
+            SendKeys.SendWait(SendKeysEscaper.Escape(text));
 
             return Task.FromResult(new CommandResult
             {

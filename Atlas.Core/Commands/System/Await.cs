@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using Atlas.Core.Commands.Interfaces;
@@ -14,14 +14,14 @@ public class Wait : ICommand
     {
         ArgumentNullException.ThrowIfNull(request);
 
-        int? milliseconds = request.Parameters.Get<int>("milliseconds");
-
-        if (milliseconds is null)
+        // Get<int> nunca retornava null (devolvia 0 quando o parâmetro faltava),
+        // então a validação antiga não funcionava. TryGet detecta ausência e valor inválido.
+        if (!request.Parameters.TryGet<int>("milliseconds", out var milliseconds))
         {
             return new CommandResult
             {
                 Success = false,
-                Message = "O parâmetro 'milliseconds' não foi informado."
+                Message = "O parâmetro 'milliseconds' não foi informado ou não é um número inteiro."
             };
         }
 
@@ -36,12 +36,12 @@ public class Wait : ICommand
 
         try
         {
-            await Task.Delay(milliseconds.Value);
+            await Task.Delay(milliseconds);
 
             return new CommandResult
             {
                 Success = true,
-                Message = $"Aguardados {milliseconds.Value} ms."
+                Message = $"Aguardados {milliseconds} ms."
             };
         }
         catch (Exception ex)

@@ -1,0 +1,5 @@
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Core\Atlas.App\obj\Debug\net10.0-windows\Atlas.App.csproj.AssemblyReference.cache
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Core\Atlas.App\obj\Debug\net10.0-windows\Atlas.App.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Core\Atlas.App\obj\Debug\net10.0-windows\Atlas.App.AssemblyInfoInputs.cache
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Core\Atlas.App\obj\Debug\net10.0-windows\Atlas.App.AssemblyInfo.cs
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Core\Atlas.App\obj\Debug\net10.0-windows\Atlas.App.csproj.CoreCompileInputs.cache

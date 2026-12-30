@@ -1,28 +1,60 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+using System.Globalization;
 
 namespace Atlas.Core.Models;
 
-    public class CommandParameters
+public class CommandParameters
+{
+    private readonly Dictionary<string, object> _values = [];
+
+    public void Set(string key, object value)
     {
-        private readonly Dictionary<string, object> _values = [];
+        _values[key] = value;
+    }
 
-        public void Set(string key, object value)
+    /// <summary>
+    /// Lê um parâmetro convertendo tipos compatíveis (por exemplo long ou "500" para int).
+    /// Retorna o valor padrão quando o parâmetro não existe, é nulo ou não converte.
+    /// </summary>
+    public T? Get<T>(string key)
+    {
+        return TryGet<T>(key, out var value) ? value : default;
+    }
+
+    /// <summary>
+    /// Tenta ler um parâmetro como <typeparamref name="T"/>, convertendo tipos compatíveis.
+    /// Retorna false se o parâmetro não existe, é nulo ou não pode ser convertido.
+    /// </summary>
+    public bool TryGet<T>(string key, out T? value)
+    {
+        value = default;
+
+        if (!_values.TryGetValue(key, out var raw) || raw is null)
+            return false;
+
+        if (raw is T exact)
         {
-            _values[key] = value;
+            value = exact;
+            return true;
         }
 
-        public T? Get<T>(string key)
-        {
-            if (_values.TryGetValue(key, out var value))
-                return (T?)value;
+        var target = Nullable.GetUnderlyingType(typeof(T)) ?? typeof(T);
 
-            return default;
+        if (raw is not IConvertible || !typeof(IConvertible).IsAssignableFrom(target))
+            return false;
+
+        try
+        {
+            value = (T)Convert.ChangeType(raw, target, CultureInfo.InvariantCulture);
+            return true;
         }
-
-        public bool Contains(string key)
+        catch (Exception ex) when (ex is InvalidCastException or FormatException or OverflowException)
         {
-            return _values.ContainsKey(key);
+            return false;
         }
     }
+
+    public bool Contains(string key)
+    {
+        return _values.ContainsKey(key);
+    }
+}

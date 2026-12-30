@@ -1,0 +1,16 @@
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Core\obj\Debug\net10.0-windows\Atlas.Core.csproj.AssemblyReference.cache
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Core\obj\Debug\net10.0-windows\Atlas.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Core\obj\Debug\net10.0-windows\Atlas.Core.AssemblyInfoInputs.cache
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Core\obj\Debug\net10.0-windows\Atlas.Core.AssemblyInfo.cs
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Core\obj\Debug\net10.0-windows\Atlas.Core.csproj.CoreCompileInputs.cache
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Core\obj\Debug\net10.0-windows\Atlas.Core.sourcelink.json
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Core\bin\Debug\net10.0-windows\Atlas.Core.deps.json
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Core\bin\Debug\net10.0-windows\Atlas.Core.dll
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Core\bin\Debug\net10.0-windows\Atlas.Core.pdb
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Core\bin\Debug\net10.0-windows\MSTest.TestFramework.Extensions.dll
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Core\bin\Debug\net10.0-windows\MSTest.TestFramework.Extensions.xml
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Core\obj\Debug\net10.0-windows\Atlas.Core.csproj.Up2Date
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Core\obj\Debug\net10.0-windows\Atlas.Core.dll
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Core\obj\Debug\net10.0-windows\refint\Atlas.Core.dll
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Core\obj\Debug\net10.0-windows\Atlas.Core.pdb
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Core\obj\Debug\net10.0-windows\ref\Atlas.Core.dll
