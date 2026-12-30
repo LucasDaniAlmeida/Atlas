@@ -106,6 +106,24 @@ public class FileCommandsTests
     }
 
     [TestMethod]
+    [DataRow("programa.exe")]
+    [DataRow("script.ps1")]
+    [DataRow("script.bat")]
+    [DataRow("atalho.lnk")]
+    [DataRow("atalho.url")]
+    public async Task OpenFile_bloqueia_arquivos_executaveis_scripts_e_atalhos(string fileName)
+    {
+        var path = Path.Combine(_tempDirectory, fileName);
+        File.WriteAllText(path, "conteudo");
+
+        var result = await new OpenFile().ExecuteAsync(
+            Request("open_file", ("path", path)));
+
+        Assert.IsFalse(result.Success);
+        StringAssert.Contains(result.Message, "não é permitida");
+    }
+
+    [TestMethod]
     public async Task Comandos_recusam_parametros_obrigatorios_ausentes()
     {
         Assert.IsFalse((await new ListFiles().ExecuteAsync(Request("list_files"))).Success);
