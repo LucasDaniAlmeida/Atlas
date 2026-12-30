@@ -91,6 +91,18 @@ public sealed class CommandRiskClassifier
         if (Is(name, "open_application"))
             return AssessOpenApplication(request);
 
+        if (Is(name, "list_files"))
+            return AssessDirectory(request, "Listar conteúdo da pasta");
+
+        if (Is(name, "search_files"))
+            return AssessSearchFiles(request);
+
+        if (Is(name, "open_file"))
+            return AssessFilePath(request, "path", "Abrir arquivo", CommandRiskLevel.High);
+
+        if (Is(name, "create_folder"))
+            return AssessFilePath(request, "path", "Criar pasta", CommandRiskLevel.Medium);
+
         return new CommandRiskAssessment(
             CommandRiskLevel.High,
             $"Comando sem política de risco definida: \"{Sanitize(name)}\"");
@@ -242,6 +254,64 @@ public sealed class CommandRiskClassifier
         return new CommandRiskAssessment(
             CommandRiskLevel.High,
             $"Abrir \"{Sanitize(application)}\" (fora da lista de aplicativos confiáveis)");
+    }
+
+    private static CommandRiskAssessment AssessDirectory(CommandRequest request, string action)
+    {
+        if (!request.Parameters.TryGet<string>("directory", out var directory) ||
+            string.IsNullOrWhiteSpace(directory))
+        {
+            return Denied("O parâmetro 'directory' é obrigatório.");
+        }
+
+        return new CommandRiskAssessment(
+            CommandRiskLevel.Low,
+            $"{action} \"{Sanitize(directory)}\"");
+    }
+
+    private static CommandRiskAssessment AssessSearchFiles(CommandRequest request)
+    {
+        if (!request.Parameters.TryGet<string>("directory", out var directory) ||
+            string.IsNullOrWhiteSpace(directory))
+        {
+            return Denied("O parâmetro 'directory' é obrigatório.");
+        }
+
+        if (!request.Parameters.TryGet<string>("search_term", out var searchTerm) ||
+            string.IsNullOrWhiteSpace(searchTerm))
+        {
+            return Denied("O parâmetro 'search_term' é obrigatório.");
+        }
+
+        if (request.Parameters.Contains("recursive") &&
+            !request.Parameters.TryGet<bool>("recursive", out _))
+        {
+            return Denied("O parâmetro 'recursive' deve ser booleano.");
+        }
+
+        var recursive = request.Parameters.TryGet<bool>("recursive", out var value) && value;
+
+        return new CommandRiskAssessment(
+            CommandRiskLevel.Low,
+            $"Pesquisar por \"{Sanitize(searchTerm)}\" em \"{Sanitize(directory)}\"" +
+            (recursive ? " (incluindo subpastas)" : string.Empty));
+    }
+
+    private static CommandRiskAssessment AssessFilePath(
+        CommandRequest request,
+        string parameter,
+        string action,
+        CommandRiskLevel risk)
+    {
+        if (!request.Parameters.TryGet<string>(parameter, out var path) ||
+            string.IsNullOrWhiteSpace(path))
+        {
+            return Denied($"O parâmetro '{parameter}' é obrigatório.");
+        }
+
+        return new CommandRiskAssessment(
+            risk,
+            $"{action}: \"{Sanitize(path)}\"");
     }
 
     private static bool TryNormalizeKey(string raw, out string key)
