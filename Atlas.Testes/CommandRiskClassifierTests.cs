@@ -316,4 +316,54 @@ public class CommandRiskClassifierTests
         Assert.ThrowsExactly<ArgumentNullException>(
             () => CreateClassifier().Assess(null!));
     }
+
+    // ---------- file management ----------
+
+    [TestMethod]
+    public void ListFiles_e_SearchFiles_tem_risco_baixo()
+    {
+        var list = Assess("list_files", ("directory", @"C:\\Temp"));
+        var search = Assess("search_files",
+            ("directory", @"C:\\Temp"),
+            ("search_term", "relatorio"),
+            ("recursive", true));
+
+        Assert.IsFalse(list.IsDenied);
+        Assert.AreEqual(CommandRiskLevel.Low, list.Risk);
+        Assert.IsFalse(search.IsDenied);
+        Assert.AreEqual(CommandRiskLevel.Low, search.Risk);
+    }
+
+    [TestMethod]
+    public void FileCommands_validam_parametros_obrigatorios()
+    {
+        Assert.IsTrue(Assess("list_files").IsDenied);
+        Assert.IsTrue(Assess("search_files", ("directory", @"C:\\Temp")).IsDenied);
+        Assert.IsTrue(Assess("open_file").IsDenied);
+        Assert.IsTrue(Assess("create_folder", ("path", " ")).IsDenied);
+    }
+
+    [TestMethod]
+    public void SearchFiles_recursivo_invalido_e_recusado()
+    {
+        var result = Assess("search_files",
+            ("directory", @"C:\\Temp"),
+            ("search_term", "relatorio"),
+            ("recursive", "talvez"));
+
+        Assert.IsTrue(result.IsDenied);
+    }
+
+    [TestMethod]
+    public void OpenFile_exige_risco_alto_e_CreateFolder_risco_medio()
+    {
+        var open = Assess("open_file", ("path", @"C:\\Temp\\relatorio.pdf"));
+        var create = Assess("create_folder", ("path", @"C:\\Temp\\Relatorios"));
+
+        Assert.IsFalse(open.IsDenied);
+        Assert.AreEqual(CommandRiskLevel.High, open.Risk);
+        Assert.IsFalse(create.IsDenied);
+        Assert.AreEqual(CommandRiskLevel.Medium, create.Risk);
+    }
+
 }
