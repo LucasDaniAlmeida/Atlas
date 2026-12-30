@@ -66,6 +66,38 @@ public static class ScriptPathPolicy
                 Path.IsPathRooted(relative))
                 continue;
 
+            // Evita que uma junction/link dentro da pasta autorizada aponte para fora.
+            try
+            {
+                if (!Directory.Exists(root) ||
+                    (File.GetAttributes(root) & FileAttributes.ReparsePoint) != 0)
+                    continue;
+
+                var segments = relative.Split(
+                    [Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar],
+                    StringSplitOptions.RemoveEmptyEntries);
+
+                var current = root;
+                var containsReparsePoint = false;
+
+                foreach (var segment in segments.Take(segments.Length - 1))
+                {
+                    current = Path.Combine(current, segment);
+                    if ((File.GetAttributes(current) & FileAttributes.ReparsePoint) != 0)
+                    {
+                        containsReparsePoint = true;
+                        break;
+                    }
+                }
+
+                if (containsReparsePoint)
+                    continue;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                continue;
+            }
+
             isAllowed = true;
             break;
         }
