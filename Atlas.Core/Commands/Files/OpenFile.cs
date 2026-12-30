@@ -6,6 +6,15 @@ namespace Atlas.Core.Commands.Files;
 
 public sealed class OpenFile : ICommand
 {
+    // Extensões que podem iniciar programas, scripts ou atalhos em vez de abrir documentos.
+    private static readonly HashSet<string> BlockedExtensions = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ".exe", ".com", ".bat", ".cmd", ".ps1", ".psm1", ".psd1",
+        ".vbs", ".vbe", ".js", ".jse", ".wsf", ".wsh", ".hta",
+        ".scr", ".msi", ".msp", ".cpl", ".dll", ".lnk", ".url",
+        ".jar", ".appref-ms"
+    };
+
     public string CommandName => "open_file";
 
     public Task<CommandResult> ExecuteAsync(CommandRequest request)
@@ -28,6 +37,17 @@ public sealed class OpenFile : ICommand
             {
                 Success = false,
                 Message = $"O arquivo '{path}' não foi encontrado."
+            });
+        }
+
+        var extension = Path.GetExtension(path);
+
+        if (BlockedExtensions.Contains(extension))
+        {
+            return Task.FromResult(new CommandResult
+            {
+                Success = false,
+                Message = $"A abertura de arquivos executáveis, scripts ou atalhos não é permitida pelo comando open_file: '{extension}'."
             });
         }
 
