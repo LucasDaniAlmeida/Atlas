@@ -80,5 +80,37 @@ public static class AtlasCapabilities
       CTRL+SHIFT+S
       ALT+TAB
       ALT+F4
+
+    8. list_files
+       Descrição:
+       Lista arquivos e pastas de um diretório (máximo de 100 itens).
+
+       Parâmetros:
+       - directory: string, obrigatório. Caminho da pasta.
+
+    9. search_files
+       Descrição:
+       Pesquisa arquivos pelo nome dentro de uma pasta. A pesquisa em subpastas
+       é opcional e tem profundidade máxima de 10 níveis.
+
+       Parâmetros:
+       - directory: string, obrigatório. Pasta onde a pesquisa começa.
+       - search_term: string, obrigatório. Trecho do nome do arquivo.
+       - recursive: boolean, opcional. Padrão false.
+
+    10. open_file
+        Descrição:
+        Abre um arquivo existente no aplicativo padrão do Windows.
+        Este comando exige confirmação do usuário.
+
+        Parâmetros:
+        - path: string, obrigatório. Caminho completo do arquivo.
+
+    11. create_folder
+        Descrição:
+        Cria uma pasta, incluindo diretórios intermediários que ainda não existam.
+
+        Parâmetros:
+        - path: string, obrigatório. Caminho completo da nova pasta.
     """;
 }
