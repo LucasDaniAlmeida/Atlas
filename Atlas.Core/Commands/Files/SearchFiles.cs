@@ -46,8 +46,8 @@ public sealed class SearchFiles : ICommand
                 .Where(path => Path.GetFileName(path).Contains(
                     searchTerm,
                     StringComparison.OrdinalIgnoreCase))
-                .OrderBy(path => path, StringComparer.OrdinalIgnoreCase)
                 .Take(MaxResults + 1)
+                .OrderBy(path => path, StringComparer.OrdinalIgnoreCase)
                 .ToArray();
 
             var truncated = results.Length > MaxResults;
