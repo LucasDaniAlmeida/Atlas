@@ -79,8 +79,10 @@ public static class AtlasCapabilities
 
     10. open_file
         Descrição:
-        Abre um arquivo existente no aplicativo padrão do Windows.
-        Este comando é classificado como alto risco e exige confirmação.
+        Abre documentos e arquivos comuns no aplicativo padrão do Windows sem confirmação.
+        Bloqueia extensões executáveis, scripts e atalhos (.exe, .bat, .cmd, .ps1,
+        .vbs, .js, .msi, .scr, .lnk, .url e outras). Para executar programas,
+        use open_application, que aplica a política de risco própria.
 
         Parâmetros:
         - path: string, obrigatório. Caminho completo do arquivo.
