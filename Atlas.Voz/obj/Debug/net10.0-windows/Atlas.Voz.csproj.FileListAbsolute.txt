@@ -1,0 +1,39 @@
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Voz\bin\Debug\net10.0-windows\Atlas.Voz.deps.json
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Voz\bin\Debug\net10.0-windows\Atlas.Voz.dll
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Voz\bin\Debug\net10.0-windows\Atlas.Voz.pdb
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Voz\bin\Debug\net10.0-windows\Atlas.Core.dll
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Voz\bin\Debug\net10.0-windows\Atlas.IA.dll
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Voz\bin\Debug\net10.0-windows\Atlas.Core.pdb
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Voz\bin\Debug\net10.0-windows\Atlas.IA.pdb
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Voz\obj\Debug\net10.0-windows\Atlas.Voz.csproj.AssemblyReference.cache
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Voz\obj\Debug\net10.0-windows\Atlas.Voz.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Voz\obj\Debug\net10.0-windows\Atlas.Voz.AssemblyInfoInputs.cache
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Voz\obj\Debug\net10.0-windows\Atlas.Voz.AssemblyInfo.cs
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Voz\obj\Debug\net10.0-windows\Atlas.Voz.csproj.CoreCompileInputs.cache
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Voz\obj\Debug\net10.0-windows\Atlas.Voz.csproj.Up2Date
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Voz\obj\Debug\net10.0-windows\Atlas.Voz.dll
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Voz\obj\Debug\net10.0-windows\refint\Atlas.Voz.dll
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Voz\obj\Debug\net10.0-windows\Atlas.Voz.pdb
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Voz\obj\Debug\net10.0-windows\ref\Atlas.Voz.dll
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Voz\bin\Debug\net10.0-windows\MSTest.TestFramework.Extensions.dll
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Voz\bin\Debug\net10.0-windows\MSTest.TestFramework.Extensions.xml
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Voz\obj\Debug\net10.0-windows\Atlas.Voz.dll
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Voz\obj\Debug\net10.0-windows\refint\Atlas.Voz.dll
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Voz\obj\Debug\net10.0-windows\Atlas.Voz.pdb
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Voz\bin\Debug\net10.0-windows\Atlas.Voz.deps.json
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Voz\bin\Debug\net10.0-windows\Atlas.Voz.dll
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Voz\bin\Debug\net10.0-windows\Atlas.Voz.pdb
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Voz\bin\Debug\net10.0-windows\Atlas.Core.dll
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Voz\bin\Debug\net10.0-windows\Atlas.IA.dll
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Voz\bin\Debug\net10.0-windows\MSTest.TestFramework.Extensions.dll
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Voz\bin\Debug\net10.0-windows\Atlas.Core.pdb
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Voz\bin\Debug\net10.0-windows\Atlas.IA.pdb
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Voz\bin\Debug\net10.0-windows\MSTest.TestFramework.Extensions.xml
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Voz\obj\Debug\net10.0-windows\Atlas.Voz.csproj.AssemblyReference.cache
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Voz\obj\Debug\net10.0-windows\Atlas.Voz.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Voz\obj\Debug\net10.0-windows\Atlas.Voz.AssemblyInfoInputs.cache
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Voz\obj\Debug\net10.0-windows\Atlas.Voz.AssemblyInfo.cs
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Voz\obj\Debug\net10.0-windows\Atlas.Voz.csproj.CoreCompileInputs.cache
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Voz\obj\Debug\net10.0-windows\Atlas.Voz.csproj.Up2Date
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Voz\obj\Debug\net10.0-windows\ref\Atlas.Voz.dll
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Voz\obj\Debug\net10.0-windows\Atlas.Voz.sourcelink.json
