@@ -26,7 +26,7 @@ public sealed class ListFiles : ICommand
 
             var entries = Directory
                 .EnumerateFileSystemEntries(directory)
-                .OrderBy(Path.GetFileName, StringComparer.OrdinalIgnoreCase)
+                .OrderBy(path => Path.GetFileName(path), StringComparer.OrdinalIgnoreCase)
                 .Take(MaxResults + 1)
                 .ToArray();
 
