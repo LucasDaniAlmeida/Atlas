@@ -80,4 +80,62 @@ public class PlanExecutorTests
         await Assert.ThrowsExactlyAsync<ArgumentNullException>(
             () => executor.ExecuteAsync(null!));
     }
+    [TestMethod]
+    public async Task ExecuteAsync_disponibiliza_resultado_anterior_no_contexto()
+    {
+        var fake = new ResultSharingCommandExecutor();
+        var executor = new PlanExecutor(fake);
+
+        var plan = new ExecutionPlan
+        {
+            Commands =
+            [
+                TestRequests.Create("search_work_order"),
+                TestRequests.Create("generate_letter")
+            ]
+        };
+
+        var result = await executor.ExecuteAsync(plan);
+
+        Assert.IsTrue(result.Success);
+        Assert.IsTrue(fake.SecondCommandReceivedPreviousData);
+    }
+
+    private sealed class ResultSharingCommandExecutor : ICommandExecutor
+    {
+        public bool SecondCommandReceivedPreviousData { get; private set; }
+
+        public Task<CommandResult> ExecuteAsync(CommandRequest request)
+        {
+            if (request.commandName == "search_work_order")
+            {
+                return Task.FromResult(new CommandResult
+                {
+                    Success = true,
+                    Message = "OS encontrada.",
+                    Data = "dados da OS"
+                });
+            }
+
+            if (request.commandName == "generate_letter")
+            {
+                SecondCommandReceivedPreviousData =
+                    request.Context.TryGetResult("search_work_order", out var previous) &&
+                    Equals(previous?.Data, "dados da OS");
+
+                return Task.FromResult(new CommandResult
+                {
+                    Success = SecondCommandReceivedPreviousData,
+                    Message = "Carta processada."
+                });
+            }
+
+            return Task.FromResult(new CommandResult
+            {
+                Success = false,
+                Message = "Comando inesperado."
+            });
+        }
+    }
+
 }
