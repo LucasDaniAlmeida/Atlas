@@ -41,6 +41,12 @@ public sealed class AuthorizationOptions
             "Scripts")
     ];
 
+    /// <summary>Executável do interpretador Python, resolvido pelo Windows/PATH.</summary>
+    public string PythonExecutable { get; init; } = "python";
+
+    /// <summary>Executável do AutoHotkey, resolvido pelo Windows/PATH.</summary>
+    public string AutoHotkeyExecutable { get; init; } = "AutoHotkey.exe";
+
     /// <summary>
     /// Fornece a área válida da tela. Quando nula, as coordenadas não são limitadas.
     /// </summary>
