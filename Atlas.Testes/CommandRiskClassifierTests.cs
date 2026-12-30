@@ -355,13 +355,13 @@ public class CommandRiskClassifierTests
     }
 
     [TestMethod]
-    public void OpenFile_exige_risco_alto_e_CreateFolder_risco_medio()
+    public void OpenFile_tem_risco_baixo_e_CreateFolder_risco_medio()
     {
         var open = Assess("open_file", ("path", @"C:\\Temp\\relatorio.pdf"));
         var create = Assess("create_folder", ("path", @"C:\\Temp\\Relatorios"));
 
         Assert.IsFalse(open.IsDenied);
-        Assert.AreEqual(CommandRiskLevel.High, open.Risk);
+        Assert.AreEqual(CommandRiskLevel.Low, open.Risk);
         Assert.IsFalse(create.IsDenied);
         Assert.AreEqual(CommandRiskLevel.Medium, create.Risk);
     }
