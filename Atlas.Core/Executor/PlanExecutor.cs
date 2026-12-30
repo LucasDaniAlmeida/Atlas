@@ -1,6 +1,3 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
 using Atlas.Core.Models;
 
 namespace Atlas.Core.Executor;
@@ -19,9 +16,12 @@ public class PlanExecutor : IPlanExecutor
         ArgumentNullException.ThrowIfNull(plan);
 
         var result = new PlanResult();
+        var context = new CommandContext();
 
         foreach (var commandRequest in plan.Commands)
         {
+            commandRequest.Context = context;
+
             var commandResult =
                 await _commandExecutor.ExecuteAsync(commandRequest);
 
@@ -35,6 +35,8 @@ public class PlanExecutor : IPlanExecutor
 
                 return result;
             }
+
+            context.Results[commandRequest.commandName] = commandResult;
         }
 
         result.Success = true;
