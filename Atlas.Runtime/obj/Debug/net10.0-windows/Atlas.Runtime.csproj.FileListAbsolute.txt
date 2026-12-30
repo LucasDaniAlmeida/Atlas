@@ -1,0 +1,43 @@
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Runtime\bin\Debug\net10.0-windows\Atlas.Runtime.deps.json
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Runtime\bin\Debug\net10.0-windows\Atlas.Runtime.dll
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Runtime\bin\Debug\net10.0-windows\Atlas.Runtime.pdb
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Runtime\bin\Debug\net10.0-windows\Atlas.Core.dll
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Runtime\bin\Debug\net10.0-windows\Atlas.IA.dll
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Runtime\bin\Debug\net10.0-windows\Atlas.Voz.dll
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Runtime\bin\Debug\net10.0-windows\MSTest.TestFramework.Extensions.dll
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Runtime\bin\Debug\net10.0-windows\Atlas.Core.pdb
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Runtime\bin\Debug\net10.0-windows\Atlas.IA.pdb
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Runtime\bin\Debug\net10.0-windows\Atlas.Voz.pdb
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Runtime\bin\Debug\net10.0-windows\MSTest.TestFramework.Extensions.xml
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Runtime\obj\Debug\net10.0-windows\Atlas.Runtime.csproj.AssemblyReference.cache
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Runtime\obj\Debug\net10.0-windows\Atlas.Runtime.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Runtime\obj\Debug\net10.0-windows\Atlas.Runtime.AssemblyInfoInputs.cache
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Runtime\obj\Debug\net10.0-windows\Atlas.Runtime.AssemblyInfo.cs
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Runtime\obj\Debug\net10.0-windows\Atlas.Runtime.csproj.CoreCompileInputs.cache
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Runtime\obj\Debug\net10.0-windows\Atlas.Ru.0419DA9B.Up2Date
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Runtime\obj\Debug\net10.0-windows\Atlas.Runtime.dll
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Runtime\obj\Debug\net10.0-windows\refint\Atlas.Runtime.dll
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Runtime\obj\Debug\net10.0-windows\Atlas.Runtime.pdb
+C:\Users\EngeL\OneDrive\Área de Trabalho\Projetos Pessoais\Atlas\Atlas.Runtime\obj\Debug\net10.0-windows\ref\Atlas.Runtime.dll
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Runtime\obj\Debug\net10.0-windows\Atlas.Runtime.dll
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Runtime\obj\Debug\net10.0-windows\refint\Atlas.Runtime.dll
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Runtime\obj\Debug\net10.0-windows\Atlas.Runtime.pdb
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Runtime\bin\Debug\net10.0-windows\Atlas.Runtime.deps.json
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Runtime\bin\Debug\net10.0-windows\Atlas.Runtime.dll
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Runtime\bin\Debug\net10.0-windows\Atlas.Runtime.pdb
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Runtime\bin\Debug\net10.0-windows\Atlas.Core.dll
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Runtime\bin\Debug\net10.0-windows\Atlas.IA.dll
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Runtime\bin\Debug\net10.0-windows\Atlas.Voz.dll
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Runtime\bin\Debug\net10.0-windows\MSTest.TestFramework.Extensions.dll
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Runtime\bin\Debug\net10.0-windows\Atlas.Core.pdb
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Runtime\bin\Debug\net10.0-windows\Atlas.IA.pdb
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Runtime\bin\Debug\net10.0-windows\Atlas.Voz.pdb
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Runtime\bin\Debug\net10.0-windows\MSTest.TestFramework.Extensions.xml
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Runtime\obj\Debug\net10.0-windows\Atlas.Runtime.csproj.AssemblyReference.cache
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Runtime\obj\Debug\net10.0-windows\Atlas.Runtime.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Runtime\obj\Debug\net10.0-windows\Atlas.Runtime.AssemblyInfoInputs.cache
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Runtime\obj\Debug\net10.0-windows\Atlas.Runtime.AssemblyInfo.cs
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Runtime\obj\Debug\net10.0-windows\Atlas.Runtime.csproj.CoreCompileInputs.cache
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Runtime\obj\Debug\net10.0-windows\Atlas.Ru.0419DA9B.Up2Date
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Runtime\obj\Debug\net10.0-windows\ref\Atlas.Runtime.dll
+C:\Users\Lucas Almeida\Desktop\C#\Atlas\Atlas.Runtime\obj\Debug\net10.0-windows\Atlas.Runtime.sourcelink.json
