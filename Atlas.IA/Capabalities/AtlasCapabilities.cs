@@ -48,7 +48,7 @@ public static class AtlasCapabilities
 
        Parâmetros:
        - key: string, obrigatório. Tecla suportada, como ENTER, TAB, ESC, DELETE,
-         HOME, END, PAGEUP, PAGEDOWN, UP, DOWN, LEFT, RIGHT, SPACE ou F1-F24.
+         HOME, END, PAGEUP, PAGEDOWN, UP, DOWN, LEFT, RIGHT ou SPACE.
 
     7. hotkey
        Descrição:
