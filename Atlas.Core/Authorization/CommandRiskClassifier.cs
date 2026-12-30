@@ -103,6 +103,9 @@ public sealed class CommandRiskClassifier
         if (Is(name, "create_folder"))
             return AssessFilePath(request, "path", "Criar pasta", CommandRiskLevel.Medium);
 
+        if (Is(name, "run_script"))
+            return AssessRunScript(request);
+
         return new CommandRiskAssessment(
             CommandRiskLevel.High,
             $"Comando sem política de risco definida: \"{Sanitize(name)}\"");
@@ -295,6 +298,33 @@ public sealed class CommandRiskClassifier
             CommandRiskLevel.Low,
             $"Pesquisar por \"{Sanitize(searchTerm)}\" em \"{Sanitize(directory)}\"" +
             (recursive ? " (incluindo subpastas)" : string.Empty));
+    }
+
+    private CommandRiskAssessment AssessRunScript(CommandRequest request)
+    {
+        if (!request.Parameters.TryGet<string>("path", out var path) ||
+            string.IsNullOrWhiteSpace(path))
+            return Denied("O parâmetro 'path' é obrigatório.");
+
+        if (!ScriptPathPolicy.TryValidate(
+                path,
+                _options.AllowedScriptDirectories,
+                out var fullPath,
+                out var reason))
+            return Denied(reason);
+
+        if (request.Parameters.Contains("arguments") &&
+            !request.Parameters.TryGet<string[]>("arguments", out _))
+            return Denied("O parâmetro 'arguments' deve ser uma lista de textos.");
+
+        if (request.Parameters.Contains("timeout_seconds") &&
+            (!request.Parameters.TryGet<int>("timeout_seconds", out var timeout) ||
+             timeout is < 1 or > 300))
+            return Denied("O parâmetro 'timeout_seconds' deve estar entre 1 e 300.");
+
+        return new CommandRiskAssessment(
+            CommandRiskLevel.Medium,
+            $"Executar script {Path.GetFileName(fullPath)}");
     }
 
     private static CommandRiskAssessment AssessFilePath(
