@@ -223,7 +223,7 @@ Os comandos são registrados em `AtlasAIService`:
 | `hotkey` | `Hotkey` | `keys: string` | Baixo, médio ou alto conforme o atalho | Converte uma combinação como `CTRL+SHIFT+S` para `SendKeys`. |
 | `list_files` | `ListFiles` | `directory: string` | Baixo | Lista arquivos e pastas de um diretório, limitado a 100 itens. |
 | `search_files` | `SearchFiles` | `directory: string`, `search_term: string`, `recursive?: bool` | Baixo | Pesquisa nomes de arquivos; busca recursiva opcional, limitada a 10 níveis. |
-| `open_file` | `OpenFile` | `path: string` | Alto | Abre um arquivo existente com o aplicativo padrão do Windows; exige confirmação. |
+| `open_file` | `OpenFile` | `path: string` | Baixo | Abre arquivos comuns no aplicativo padrão; bloqueia executáveis, scripts e atalhos. |
 | `create_folder` | `CreateFolder` | `path: string` | Médio | Cria uma pasta e os diretórios intermediários necessários. |
 
 ### Formato de parâmetros
@@ -399,7 +399,7 @@ Toda execução passa por `AuthorizingCommandExecutor` antes de chegar ao comand
 - **Parâmetros inválidos são recusados** sem executar nada (ausentes, de tipo errado, coordenadas fora da tela).
 - **Teclas e atalhos só aceitam um vocabulário conhecido** (teclas nomeadas, F1–F24, letras e dígitos). Sequências cruas do `SendKeys`, como `%{F4}`, são recusadas em `press_key` e `hotkey`. `write_text` escapa os caracteres especiais e digita sempre texto literal.
 - **Aplicativos:** só nomes simples da lista de confiáveis (`AuthorizationOptions.TrustedApplications`, padrão: `notepad`, `calc`, `mspaint`, `explorer`) abrem sem confirmação. Caminhos, URLs e qualquer outro executável pedem confirmação.
-- **Atalhos destrutivos** (`ALT+F4`, `CTRL+W`, `CTRL+Q`, `SHIFT+DELETE`, `CTRL+SHIFT+ESC` etc.) têm risco alto e pedem confirmação.
+- **Atalhos destrutivos** (`ALT+F4`, `CTRL+W`, `CTRL+Q`, `SHIFT+DELETE`, `CTRL+SHIFT+ESC` etc.) têm risco alto e pedem confirmação.\n- **Abertura de arquivos:** `open_file` é risco baixo para documentos e arquivos comuns, mas bloqueia extensões que iniciam programas, scripts ou atalhos (como `.exe`, `.bat`, `.cmd`, `.ps1`, `.vbs`, `.js`, `.msi`, `.scr`, `.lnk` e `.url`). A execução de aplicativos deve passar por `open_application`, com a classificação de risco correspondente.
 - **Comandos sem política definida** têm risco alto. Um comando novo pede confirmação até ser classificado em `CommandRiskClassifier`.
 - **Falha fechada:** se a autorização lançar exceção, o comando não é executado.
 - **O texto exibido na confirmação é sanitizado** (sem quebras de linha, caracteres de controle ou de inversão de texto, e truncado), para que a IA não forje o prompt.
