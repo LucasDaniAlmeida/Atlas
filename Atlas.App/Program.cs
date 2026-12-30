@@ -1,4 +1,5 @@
-﻿using Atlas.IA.Services;
+using Atlas.App;
+using Atlas.IA.Services;
 using Atlas.Runtime.Services;
 
 Console.Title = "Atlas OS";
@@ -19,7 +20,10 @@ var historyFile = Path.Combine(
     "conversation-history.json"
 );
 
-var atlasAI = new AtlasAIService(historyFile);
+var atlasAI = new AtlasAIService(
+    historyFile,
+    new ConsoleConfirmationProvider()
+);
 var runtime = new AtlasRuntimeService(atlasAI);
 
 while (true)
