@@ -197,7 +197,8 @@ Cobertura atual:
 - `PlanExecutorTests`: execução em ordem e parada no primeiro erro.
 - `Registry/CommandRegistryTests`: registro, busca case-insensitive e erros.
 - `SendKeysEscaperTests`: escape dos caracteres especiais do SendKeys.
-- `CommandRiskClassifierTests`: risco por comando, validação de teclas, atalhos, coordenadas e aplicativos.
+- `CommandRiskClassifierTests`: risco por comando, validação de teclas, atalhos, coordenadas, aplicativos e operações com arquivos.
+- `FileCommandsTests`: listagem, pesquisa, criação de pastas e validação de arquivos.
 - `CommandAuthorizationServiceTests`: confirmação conforme o risco e o limite configurado.
 - `AuthorizingCommandExecutorTests`: bloqueio de comandos negados e fluxo completo registro + autorização + plano.
 - [Atlas.Testes/GeminiTests.cs](Atlas.Testes/GeminiTests.cs): teste de integração (`[TestCategory("Integration")]`) que chama a API Gemini de verdade.
@@ -219,6 +220,10 @@ Os comandos são registrados em `AtlasAIService`:
 | `move_mouse` | `MoveMouse` | `x: int`, `y: int` | Baixo | Move o cursor para uma posição absoluta por `SetCursorPos`. |
 | `press_key` | `PressKey` | `key: string` | Baixo (navegação) ou médio | Pressiona uma tecla suportada por `SendKeys`. |
 | `hotkey` | `Hotkey` | `keys: string` | Baixo, médio ou alto conforme o atalho | Converte uma combinação como `CTRL+SHIFT+S` para `SendKeys`. |
+| `list_files` | `ListFiles` | `directory: string` | Baixo | Lista arquivos e pastas de um diretório, limitado a 100 itens. |
+| `search_files` | `SearchFiles` | `directory: string`, `search_term: string`, `recursive?: bool` | Baixo | Pesquisa nomes de arquivos; busca recursiva opcional, limitada a 10 níveis. |
+| `open_file` | `OpenFile` | `path: string` | Alto | Abre um arquivo existente com o aplicativo padrão do Windows; exige confirmação. |
+| `create_folder` | `CreateFolder` | `path: string` | Médio | Cria uma pasta e os diretórios intermediários necessários. |
 
 ### Formato de parâmetros
 
