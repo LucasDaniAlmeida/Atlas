@@ -81,7 +81,7 @@ public static class AtlasCapabilities
         Descrição:
         Abre documentos e arquivos comuns no aplicativo padrão do Windows sem confirmação.
         Bloqueia extensões executáveis, scripts e atalhos (.exe, .bat, .cmd, .ps1,
-        .vbs, .js, .msi, .scr, .lnk, .url e outras). Para executar programas,
+        .vbs, .js, .py, .ahk, .msi, .scr, .lnk, .url e outras). Para executar programas,
         use open_application, que aplica a política de risco própria.
 
         Parâmetros:
