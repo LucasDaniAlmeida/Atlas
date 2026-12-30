@@ -199,6 +199,7 @@ Cobertura atual:
 - `SendKeysEscaperTests`: escape dos caracteres especiais do SendKeys.
 - `CommandRiskClassifierTests`: risco por comando, validação de teclas, atalhos, coordenadas, aplicativos e operações com arquivos.
 - `FileCommandsTests`: listagem, pesquisa, criação de pastas e validação de arquivos.
+- `FileCommandsTests`: listagem, pesquisa, criação de pastas e validação de arquivos.
 - `CommandAuthorizationServiceTests`: confirmação conforme o risco e o limite configurado.
 - `AuthorizingCommandExecutorTests`: bloqueio de comandos negados e fluxo completo registro + autorização + plano.
 - [Atlas.Testes/GeminiTests.cs](Atlas.Testes/GeminiTests.cs): teste de integração (`[TestCategory("Integration")]`) que chama a API Gemini de verdade.
