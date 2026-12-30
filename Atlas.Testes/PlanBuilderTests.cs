@@ -114,6 +114,19 @@ public class PlanBuilderTests
     }
 
     [TestMethod]
+    public void Build_converte_array_de_strings_para_argumentos()
+    {
+        var plan = new PlanBuilder().Build(new List<AICommand>
+        {
+            Command("run_script", ("arguments", "[\"um\",\"dois\"]"))
+        });
+
+        var arguments = plan.Commands[0].Parameters.Get<string[]>("arguments");
+
+        CollectionAssert.AreEqual(new[] { "um", "dois" }, arguments);
+    }
+
+    [TestMethod]
     public void Build_mantem_parametro_nulo_como_nulo()
     {
         var plan = new PlanBuilder().Build(new List<AICommand>
