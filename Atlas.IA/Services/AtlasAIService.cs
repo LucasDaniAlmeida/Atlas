@@ -61,7 +61,7 @@ public class AtlasAIService
         registry.Register(new SearchFiles());
         registry.Register(new OpenFile());
         registry.Register(new CreateFolder());
-        registry.Register(new RunScript(effectiveAuthorizationOptions.AllowedScriptDirectories));
+        registry.Register(new RunScript(\n            effectiveAuthorizationOptions.AllowedScriptDirectories,\n            effectiveAuthorizationOptions.PythonExecutable,\n            effectiveAuthorizationOptions.AutoHotkeyExecutable));
 
         var authorizationService =
             new CommandAuthorizationService(
