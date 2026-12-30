@@ -409,7 +409,7 @@ Toda execução passa por `AuthorizingCommandExecutor` antes de chegar ao comand
 - **Falha fechada:** se a autorização lançar exceção, o comando não é executado.
 - **O texto exibido na confirmação é sanitizado** (sem quebras de linha, caracteres de controle ou de inversão de texto, e truncado), para que a IA não forje o prompt.
 
-Por padrão só o risco alto exige confirmação. Para também confirmar cliques e digitação:
+Por padrão só o risco alto exige confirmação; comandos de risco médio, incluindo `run_script`, são autorizados automaticamente. Para exigir confirmação também em cliques, digitação e execução de scripts:
 
 ```csharp
 var options = AuthorizationOptions.CreateDefault(CommandRiskLevel.Medium);
