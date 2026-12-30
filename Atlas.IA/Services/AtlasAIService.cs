@@ -44,6 +44,9 @@ public class AtlasAIService
         var ai =
             new GeminiAtlasAI(history);
 
+        var effectiveAuthorizationOptions =
+            authorizationOptions ?? AuthorizationOptions.CreateDefault();
+
         var registry =
             new CommandRegistry();
 
@@ -58,11 +61,12 @@ public class AtlasAIService
         registry.Register(new SearchFiles());
         registry.Register(new OpenFile());
         registry.Register(new CreateFolder());
+        registry.Register(new RunScript(effectiveAuthorizationOptions.AllowedScriptDirectories));
 
         var authorizationService =
             new CommandAuthorizationService(
                 confirmationProvider,
-                authorizationOptions
+                effectiveAuthorizationOptions
             );
 
         // Toda execução passa pela autorização antes de chegar ao comando.
