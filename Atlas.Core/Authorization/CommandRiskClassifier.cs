@@ -98,7 +98,7 @@ public sealed class CommandRiskClassifier
             return AssessSearchFiles(request);
 
         if (Is(name, "open_file"))
-            return AssessFilePath(request, "path", "Abrir arquivo", CommandRiskLevel.High);
+            return AssessFilePath(request, "path", "Abrir arquivo", CommandRiskLevel.Low);
 
         if (Is(name, "create_folder"))
             return AssessFilePath(request, "path", "Criar pasta", CommandRiskLevel.Medium);
