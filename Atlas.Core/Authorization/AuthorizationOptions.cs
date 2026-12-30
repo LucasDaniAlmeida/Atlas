@@ -30,6 +30,18 @@ public sealed class AuthorizationOptions
         new(DefaultTrustedApplications, StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
+    /// Diretórios dos quais scripts Python e AutoHotkey podem ser executados.
+    /// Por padrão, usa %LOCALAPPDATA%\\AtlasOS\\Scripts.
+    /// </summary>
+    public IReadOnlyList<string> AllowedScriptDirectories { get; init; } =
+    [
+        Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "AtlasOS",
+            "Scripts")
+    ];
+
+    /// <summary>
     /// Fornece a área válida da tela. Quando nula, as coordenadas não são limitadas.
     /// </summary>
     public Func<ScreenBounds>? ScreenBoundsProvider { get; init; }
