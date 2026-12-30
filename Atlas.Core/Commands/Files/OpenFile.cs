@@ -10,7 +10,7 @@ public sealed class OpenFile : ICommand
     private static readonly HashSet<string> BlockedExtensions = new(StringComparer.OrdinalIgnoreCase)
     {
         ".exe", ".com", ".bat", ".cmd", ".ps1", ".psm1", ".psd1",
-        ".vbs", ".vbe", ".js", ".jse", ".wsf", ".wsh", ".hta",
+        ".vbs", ".vbe", ".js", ".jse", ".wsf", ".wsh", ".hta", ".py", ".ahk",
         ".scr", ".msi", ".msp", ".cpl", ".dll", ".lnk", ".url",
         ".jar", ".appref-ms"
     };
