@@ -1,6 +1,7 @@
 using Atlas.Core.Authorization;
 using Atlas.Core.Authorization.Interfaces;
 using Atlas.Core.Commands.Keyboard;
+using Atlas.Core.Commands.Files;
 using Atlas.Core.Commands.Mouse;
 using Atlas.Core.Commands.System;
 using Atlas.Core.Executor;
@@ -53,6 +54,10 @@ public class AtlasAIService
         registry.Register(new MoveMouse());
         registry.Register(new PressKey());
         registry.Register(new Hotkey());
+        registry.Register(new ListFiles());
+        registry.Register(new SearchFiles());
+        registry.Register(new OpenFile());
+        registry.Register(new CreateFolder());
 
         var authorizationService =
             new CommandAuthorizationService(
