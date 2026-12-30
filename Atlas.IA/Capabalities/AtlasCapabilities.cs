@@ -1,8 +1,3 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-
 namespace Atlas.IA.Capabilities;
 
 public static class AtlasCapabilities
@@ -15,75 +10,59 @@ public static class AtlasCapabilities
        Abre uma aplicação no computador.
 
        Parâmetros:
-       - application: string, obrigatório.
-         Nome do executável ou caminho da aplicação.
-    Text
+       - application: string, obrigatório. Nome do executável ou caminho da aplicação.
+
     2. wait
        Descrição:
        Aguarda um período antes de continuar.
 
        Parâmetros:
-       - milliseconds: int, obrigatório.
-         Tempo de espera em milissegundos.
+       - milliseconds: int, obrigatório. Tempo de espera em milissegundos.
 
     3. write_text
        Descrição:
        Escreve texto na janela atualmente ativa.
 
        Parâmetros:
-       - text: string, obrigatório.
-         Texto que deve ser escrito.
-    4  - click
-    Descrição: realiza um clique esquerdo do mouse em uma coordenada da tela.
-    Parâmetros:
-      - x: int, obrigatório
-      - y: int, obrigatório
-    5 - move_mouse
-    Descrição: move o cursor do mouse para uma coordenada absoluta da tela sem clicar.
-    Parâmetros:
-      - x: int, obrigatório
-      - y: int, obrigatório
-    6 - press_key
-    Descrição: pressiona uma única tecla do teclado.
-    Parâmetros:
-      - key: string, obrigatório
+       - text: string, obrigatório. Texto que deve ser escrito.
 
-        Teclas suportadas incluem:
-          ENTER
-          TAB
-          ESC
-          BACKSPACE
-          DELETE
-          HOME
-          END
-          PAGEUP
-          PAGEDOWN
-          UP
-          DOWN
-          LEFT
-          RIGHT
-          SPACE
+    4. click
+       Descrição:
+       Realiza um clique esquerdo do mouse em uma coordenada da tela.
 
-    7 - hotkey
-    Descrição: executa uma combinação de teclas.
-    Parâmetros:
-      - keys: string, obrigatório
+       Parâmetros:
+       - x: int, obrigatório.
+       - y: int, obrigatório.
 
-    Formato:
-      As teclas devem ser separadas por +.
+    5. move_mouse
+       Descrição:
+       Move o cursor do mouse para uma coordenada absoluta da tela sem clicar.
 
-    Exemplos:
-      CTRL+C
-      CTRL+V
-      CTRL+A
-      CTRL+S
-      CTRL+SHIFT+S
-      ALT+TAB
-      ALT+F4
+       Parâmetros:
+       - x: int, obrigatório.
+       - y: int, obrigatório.
+
+    6. press_key
+       Descrição:
+       Pressiona uma única tecla do teclado.
+
+       Parâmetros:
+       - key: string, obrigatório. Tecla suportada, como ENTER, TAB, ESC, DELETE,
+         HOME, END, PAGEUP, PAGEDOWN, UP, DOWN, LEFT, RIGHT, SPACE ou F1-F24.
+
+    7. hotkey
+       Descrição:
+       Executa uma combinação de teclas. As teclas devem ser separadas por +.
+
+       Parâmetros:
+       - keys: string, obrigatório.
+
+       Exemplos:
+       CTRL+C, CTRL+V, CTRL+A, CTRL+S, CTRL+SHIFT+S, ALT+TAB, ALT+F4.
 
     8. list_files
        Descrição:
-       Lista arquivos e pastas de um diretório (máximo de 100 itens).
+       Lista arquivos e pastas de um diretório. Retorna no máximo 100 itens.
 
        Parâmetros:
        - directory: string, obrigatório. Caminho da pasta.
@@ -101,7 +80,7 @@ public static class AtlasCapabilities
     10. open_file
         Descrição:
         Abre um arquivo existente no aplicativo padrão do Windows.
-        Este comando exige confirmação do usuário.
+        Este comando é classificado como alto risco e exige confirmação.
 
         Parâmetros:
         - path: string, obrigatório. Caminho completo do arquivo.
