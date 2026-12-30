@@ -56,6 +56,9 @@ public class PlanBuilder
             JsonValueKind.False =>
                 false,
 
+            JsonValueKind.Array when element.EnumerateArray().All(item => item.ValueKind == JsonValueKind.String) =>
+                element.EnumerateArray().Select(item => item.GetString() ?? string.Empty).ToArray(),
+
             JsonValueKind.Null =>
                 null!,
 
