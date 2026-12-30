@@ -88,9 +88,10 @@ public sealed class RunScript : ICommand
             catch (OperationCanceledException)
             {
                 try { process.Kill(entireProcessTree: true); }
-                catch (InvalidOperationException) { }
+                catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception) { }
 
                 await process.WaitForExitAsync();
+                await Task.WhenAll(stdoutTask, stderrTask);
                 return Failure($"Execução interrompida: limite de {timeoutSeconds} segundos excedido.");
             }
 
