@@ -366,4 +366,82 @@ public class CommandRiskClassifierTests
         Assert.AreEqual(CommandRiskLevel.Medium, create.Risk);
     }
 
+
+    // ---------- run_script ----------
+
+    [TestMethod]
+    public void RunScript_em_diretorio_autorizado_tem_risco_medio()
+    {
+        var directory = Path.Combine(Path.GetTempPath(), "AtlasScriptTests", Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(directory);
+        var script = Path.Combine(directory, "rotina.py");
+        File.WriteAllText(script, "print('ok')");
+
+        try
+        {
+            var options = new AuthorizationOptions { AllowedScriptDirectories = [directory] };
+            var result = new CommandRiskClassifier(options).Assess(
+                TestRequests.Create("run_script", ("path", script)));
+
+            Assert.IsFalse(result.IsDenied);
+            Assert.AreEqual(CommandRiskLevel.Medium, result.Risk);
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    [TestMethod]
+    public void RunScript_fora_do_diretorio_autorizado_e_recusado()
+    {
+        var directory = Path.Combine(Path.GetTempPath(), "AtlasScriptTests", Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(directory);
+        var script = Path.Combine(directory, "rotina.py");
+        File.WriteAllText(script, "print('ok')");
+
+        try
+        {
+            var allowed = Path.Combine(directory, "permitidos");
+            Directory.CreateDirectory(allowed);
+            var options = new AuthorizationOptions { AllowedScriptDirectories = [allowed] };
+            var result = new CommandRiskClassifier(options).Assess(
+                TestRequests.Create("run_script", ("path", script)));
+
+            Assert.IsTrue(result.IsDenied);
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    [TestMethod]
+    public void RunScript_recusa_extensao_argumentos_e_timeout_invalidos()
+    {
+        var directory = Path.Combine(Path.GetTempPath(), "AtlasScriptTests", Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(directory);
+        var script = Path.Combine(directory, "rotina.py");
+        var wrongExtension = Path.Combine(directory, "rotina.exe");
+        File.WriteAllText(script, "print('ok')");
+        File.WriteAllText(wrongExtension, "not an executable");
+
+        try
+        {
+            var options = new AuthorizationOptions { AllowedScriptDirectories = [directory] };
+            var classifier = new CommandRiskClassifier(options);
+
+            Assert.IsTrue(classifier.Assess(TestRequests.Create(
+                "run_script", ("path", wrongExtension))).IsDenied);
+            Assert.IsTrue(classifier.Assess(TestRequests.Create(
+                "run_script", ("path", script), ("arguments", "[1,2]"))).IsDenied);
+            Assert.IsTrue(classifier.Assess(TestRequests.Create(
+                "run_script", ("path", script), ("timeout_seconds", 999))).IsDenied);
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
 }
