@@ -111,6 +111,8 @@ public class FileCommandsTests
     [DataRow("script.bat")]
     [DataRow("atalho.lnk")]
     [DataRow("atalho.url")]
+    [DataRow("script.py")]
+    [DataRow("script.ahk")]
     public async Task OpenFile_bloqueia_arquivos_executaveis_scripts_e_atalhos(string fileName)
     {
         var path = Path.Combine(_tempDirectory, fileName);
