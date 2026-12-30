@@ -26,8 +26,8 @@ public sealed class ListFiles : ICommand
 
             var entries = Directory
                 .EnumerateFileSystemEntries(directory)
-                .OrderBy(path => Path.GetFileName(path), StringComparer.OrdinalIgnoreCase)
                 .Take(MaxResults + 1)
+                .OrderBy(path => Path.GetFileName(path), StringComparer.OrdinalIgnoreCase)
                 .ToArray();
 
             var truncated = entries.Length > MaxResults;
