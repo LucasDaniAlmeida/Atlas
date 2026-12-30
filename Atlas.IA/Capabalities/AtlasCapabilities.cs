@@ -93,5 +93,15 @@ public static class AtlasCapabilities
 
         Parâmetros:
         - path: string, obrigatório. Caminho completo da nova pasta.
+    
+    12. run_script
+        Descrição:
+        Executa scripts Python (.py) ou AutoHotkey (.ahk) dentro dos diretórios autorizados.
+        O processo é iniciado sem shell, captura saída e erros e tem limite de execução.
+
+        Parâmetros:
+        - path: string, obrigatório. Caminho completo do script.
+        - arguments: array de strings, opcional. Argumentos passados ao script.
+        - timeout_seconds: int, opcional. Limite de execução entre 1 e 300 segundos (padrão 30).
     """;
 }
