@@ -1,4 +1,6 @@
-﻿using Atlas.Core.Commands.Keyboard;
+using Atlas.Core.Authorization;
+using Atlas.Core.Authorization.Interfaces;
+using Atlas.Core.Commands.Keyboard;
 using Atlas.Core.Commands.Mouse;
 using Atlas.Core.Commands.System;
 using Atlas.Core.Executor;
@@ -17,8 +19,21 @@ public class AtlasAIService
 
     public AtlasInteractionService Interaction { get; }
 
-    public AtlasAIService(string historyFilePath)
+    /// <param name="historyFilePath">Arquivo JSON do histórico de conversa.</param>
+    /// <param name="confirmationProvider">
+    /// Pergunta ao usuário antes de comandos de risco. Use
+    /// <see cref="DenyAllConfirmationProvider"/> quando não houver usuário presente.
+    /// </param>
+    /// <param name="authorizationOptions">
+    /// Política de autorização. Quando nula, usa <see cref="AuthorizationOptions.CreateDefault"/>.
+    /// </param>
+    public AtlasAIService(
+        string historyFilePath,
+        ICommandConfirmationProvider confirmationProvider,
+        AuthorizationOptions? authorizationOptions = null)
     {
+        ArgumentNullException.ThrowIfNull(confirmationProvider);
+
         var history =
             new JsonConversationHistory(historyFilePath);
 
@@ -39,8 +54,18 @@ public class AtlasAIService
         registry.Register(new PressKey());
         registry.Register(new Hotkey());
 
+        var authorizationService =
+            new CommandAuthorizationService(
+                confirmationProvider,
+                authorizationOptions
+            );
+
+        // Toda execução passa pela autorização antes de chegar ao comando.
         var commandExecutor =
-            new CommandExecutor(registry);
+            new AuthorizingCommandExecutor(
+                new CommandExecutor(registry),
+                authorizationService
+            );
 
         var planExecutor =
             new PlanExecutor(commandExecutor);
